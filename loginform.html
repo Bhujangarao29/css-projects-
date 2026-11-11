@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fffaf4">
+    <meta name="description" content="Browse the menu, build your order, and check out with Goodfood.">
+    <title>Goodfood — Fresh food, right on time</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #24261f;
+            background: #fffaf4;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            --ink: #24261f;
+            --muted: #77796f;
+            --green: #245c3b;
+            --green-dark: #19452c;
+            --orange: #e87942;
+            --cream: #fffaf4;
+            --line: #eee8df;
+            --white: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 92px;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid rgba(232, 121, 66, 0.45);
+            outline-offset: 3px;
+        }
+
+        .site-header {
+            position: sticky;
+            z-index: 10;
+            top: 0;
+            border-bottom: 1px solid rgba(238, 232, 223, 0.9);
+            background: rgba(255, 250, 244, 0.94);
+            backdrop-filter: blur(16px);
+        }
+
+        .nav-wrap {
+            display: flex;
+            width: min(1180px, calc(100% - 48px));
+            min-height: 76px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 10px;
+            color: var(--green);
+            font-size: 21px;
+            font-weight: 850;
+            letter-spacing: -1px;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--green);
+            color: #fff;
+        }
+
+        .brand-mark svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(18px, 3vw, 36px);
+        }
+
+        .main-nav a {
+            color: #5f6259;
+            font-size: 13px;
+            font-weight: 650;
+            transition: color 160ms ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a:focus-visible {
+            color: var(--green);
+        }
+
+        .nav-actions {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .signin-link {
+            color: #50534a;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .cart-link,
+        .button {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 17px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--green);
+            color: #fff;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 750;
+            transition: background 160ms ease, transform 160ms ease;
+        }
+
+        .cart-link:hover,
+        .button:hover {
+            transform: translateY(-1px);
+            background: var(--green-dark);
+        }
+
+        .cart-link svg,
+        .button svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .cart-count {
+            display: grid;
+            width: 19px;
+            height: 19px;
+            place-items: center;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .page-width {
+            width: min(1180px, calc(100% - 48px));
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .hero {
+            display: grid;
+            min-height: 570px;
+            grid-template-columns: 0.92fr 1.08fr;
+            align-items: center;
+            gap: clamp(32px, 6vw, 78px);
+            padding-top: 44px;
+            padding-bottom: 58px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 19px;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--orange);
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            max-width: 550px;
+            margin-bottom: 20px;
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(48px, 6.4vw, 78px);
+            font-weight: 500;
+            letter-spacing: -4px;
+            line-height: 0.99;
+        }
+
+        h1 em {
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        .hero-copy {
+            max-width: 440px;
+            margin-bottom: 27px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.75;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .button {
+            min-height: 50px;
+            padding: 0 21px;
+            border-radius: 13px;
+            font-size: 14px;
+        }
+
+        .button-secondary {
+            border: 1px solid #e6dfd5;
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .button-secondary:hover {
+            background: #f4eee5;
+            color: var(--ink);
+        }
+
+        .delivery-note {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 27px 0 0;
+            color: #73756c;
+            font-size: 12px;
+        }
+
+        .delivery-note svg {
+            width: 18px;
+            height: 18px;
+            color: var(--orange);
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 430px;
+        }
+
+        .hero-photo {
+            position: absolute;
+            inset: 0 0 0 32px;
+            overflow: hidden;
+            border-radius: 180px 180px 28px 28px;
+            background: #e8d1b3 url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85") center 52% / cover;
+        }
+
+        .hero-photo::after {
+            position: absolute;
+            inset: 45% 0 0;
+            background: linear-gradient(transparent, rgba(28, 29, 22, 0.28));
+            content: "";
+        }
+
+        .floating-card {
+            position: absolute;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 14px 40px rgba(48, 41, 28, 0.12);
+        }
+
+        .rating-card {
+            top: 65px;
+            left: -20px;
+        }
+
+        .delivery-card {
+            right: -15px;
+            bottom: 36px;
+        }
+
+        .floating-icon {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 12px;
+            background: #f2f6e9;
+            color: var(--green);
+        }
+
+        .floating-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .floating-copy strong,
+        .floating-copy span {
+            display: block;
+        }
+
+        .floating-copy strong {
+            margin-bottom: 3px;
+            color: var(--ink);
+            font-size: 13px;
+        }
+
+        .floating-copy span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .trust-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 24px 32px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: #fff;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .trust-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 14px;
+            background: #f6f1e8;
+            color: var(--green);
+        }
+
+        .trust-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .trust-item strong,
+        .trust-item span {
+            display: block;
+        }
+
+        .trust-item strong {
+            margin-bottom: 3px;
+            font-size: 13px;
+        }
+
+        .trust-item span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .section {
+            padding-top: 110px;
+            padding-bottom: 20px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            margin-bottom: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(34px, 4vw, 48px);
+            font-weight: 500;
+            letter-spacing: -1.7px;
+            line-height: 1.1;
+        }
+
+        .section-description {
+            max-width: 370px;
+            margin: 0 0 3px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 25px;
+        }
+
+        .category-nav a {
+            padding: 10px 15px;
+            border: 1px solid #e9e3da;
+            border-radius: 999px;
+            background: #fff;
+            color: #64665d;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 150ms ease;
+        }
+
+        .category-nav a:hover,
+        .category-nav a:focus-visible {
+            border-color: var(--green);
+            background: var(--green);
+            color: #fff;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: #fff;
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 35px rgba(45, 43, 35, 0.08);
+        }
+
+        .food-photo {
+            position: relative;
+            height: 205px;
+            background-color: #e9dfd0;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .food-tag {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .menu-card-body {
+            padding: 18px 18px 17px;
+        }
+
+        .food-title-row {
+            display: flex;
+            align-items: start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .food-title-row h3 {
+            margin-bottom: 7px;
+            font-size: 16px;
+            letter-spacing: -0.3px;
+        }
+
+        .price {
+            flex: 0 0 auto;
+            color: var(--green);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .food-description {
+            min-height: 39px;
+            margin-bottom: 15px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .food-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .food-rating {
+            color: #67695f;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .food-rating span {
+            color: #e39b39;
+        }
+
+        .add-button {
+            display: inline-flex;
+            min-height: 36px;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0 12px;
+            border: 1px solid #dfe9df;
+            border-radius: 10px;
+            background: #f4f8f1;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            transition: background 150ms ease, color 150ms ease;
+        }
+
+        .add-button:hover {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .add-button span {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .deal-banner {
+            display: grid;
+            min-height: 290px;
+            grid-template-columns: 1fr 0.8fr;
+            align-items: center;
+            gap: 30px;
+            overflow: hidden;
+            margin-top: 105px;
+            padding: 45px 56px;
+            border-radius: 24px;
+            background: #234f36;
+            color: #fff;
+        }
+
+        .deal-banner .eyebrow {
+            color: #c3d8b8;
+        }
+
+        .deal-banner h2 {
+            max-width: 480px;
+            margin-bottom: 13px;
+            font-size: clamp(34px, 4vw, 48px);
+        }
+
+        .deal-banner p:not(.eyebrow) {
+            max-width: 440px;
+            margin-bottom: 20px;
+            color: #d3ded2;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .deal-banner .button {
+            background: #fff;
+            color: var(--green);
+        }
+
+        .deal-banner .button:hover {
+            background: #f1f3eb;
+        }
+
+        .deal-art {
+            position: relative;
+            display: grid;
+            min-height: 200px;
+            place-items: center;
+        }
+
+        .deal-circle {
+            display: grid;
+            width: 205px;
+            height: 205px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff4dc;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 37px;
+            line-height: 1;
+            text-align: center;
+            transform: rotate(9deg);
+        }
+
+        .deal-circle span {
+            display: block;
+            font-family: Inter, ui-sans-serif, sans-serif;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 36px;
+        }
+
+        .step-card {
+            position: relative;
+            padding: 25px 24px 24px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: #fff;
+        }
+
+        .step-number {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            margin-bottom: 20px;
+            place-items: center;
+            border-radius: 14px;
+            background: #edf3e8;
+            color: var(--green);
+            font-size: 15px;
+            font-weight: 850;
+        }
+
+        .step-card h3 {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .step-card p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: start;
+            gap: 24px;
+            margin-top: 34px;
+        }
+
+        .checkout-card,
+        .order-summary {
+            padding: 27px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: #fff;
+        }
+
+        .checkout-card h3,
+        .order-summary h3 {
+            margin-bottom: 20px;
+            font-size: 17px;
+            letter-spacing: -0.3px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field {
+            display: grid;
+            gap: 7px;
+        }
+
+        .field-full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            color: #45483f;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            min-height: 45px;
+            padding: 0 12px;
+            border: 1px solid #e6e1d8;
+            border-radius: 10px;
+            outline: none;
+            background: #fff;
+            color: var(--ink);
+            font-size: 12px;
+        }
+
+        .field input::placeholder {
+            color: #a2a399;
+        }
+
+        .field input:focus-visible,
+        .field select:focus-visible {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(36, 92, 59, 0.1);
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .payment-option {
+            display: flex;
+            min-height: 45px;
+            align-items: center;
+            gap: 8px;
+            padding: 0 11px;
+            border: 1px solid #e6e1d8;
+            border-radius: 10px;
+            color: #5a5d53;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .payment-option input {
+            width: 14px;
+            height: 14px;
+            margin: 0;
+            accent-color: var(--green);
+        }
+
+        .summary-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid #f0ece5;
+            color: #66695f;
+            font-size: 12px;
+        }
+
+        .summary-row strong {
+            color: var(--ink);
+            font-size: 12px;
+        }
+
+        .summary-food {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0ece5;
+        }
+
+        .summary-thumb {
+            width: 46px;
+            height: 46px;
+            flex: 0 0 auto;
+            border-radius: 11px;
+            background: #e9dfd0 url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=160&q=75") center / cover;
+        }
+
+        .summary-food p {
+            flex: 1;
+            margin: 0;
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .summary-food p span {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .summary-total {
+            margin-top: 8px;
+            padding-top: 9px;
+            border-top: 1px solid #e8e2d9;
+        }
+
+        .summary-total strong {
+            color: var(--green);
+            font-size: 16px;
+        }
+
+        .checkout-submit {
+            width: 100%;
+            margin-top: 18px;
+        }
+
+        .demo-note {
+            margin: 12px 0 0;
+            color: #898b82;
+            font-size: 10px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .tracking-card {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            align-items: center;
+            gap: 40px;
+            margin-top: 34px;
+            padding: 33px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: #fff;
+        }
+
+        .tracking-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .tracking-status::before {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #6ea96d;
+            content: "";
+        }
+
+        .tracking-card h3 {
+            margin-bottom: 8px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: -0.6px;
+        }
+
+        .tracking-card p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .progress-track {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .progress-step {
+            position: relative;
+            display: grid;
+            justify-items: center;
+            gap: 10px;
+            color: #8b8d84;
+            font-size: 10px;
+            font-weight: 650;
+            text-align: center;
+        }
+
+        .progress-step:not(:last-child)::after {
+            position: absolute;
+            top: 15px;
+            left: calc(50% + 17px);
+            width: calc(100% - 34px);
+            height: 2px;
+            background: #e7e9e1;
+            content: "";
+        }
+
+        .progress-step.is-complete:not(:last-child)::after {
+            background: #a8c39b;
+        }
+
+        .progress-dot {
+            z-index: 1;
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border: 2px solid #e7e9e1;
+            border-radius: 50%;
+            background: #fff;
+            color: transparent;
+        }
+
+        .progress-dot svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .progress-step.is-complete {
+            color: var(--green);
+        }
+
+        .progress-step.is-complete .progress-dot {
+            border-color: var(--green);
+            background: var(--green);
+            color: #fff;
+        }
+
+        .site-footer {
+            margin-top: 110px;
+            padding: 42px 0 24px;
+            background: #f3efe7;
+        }
+
+        .footer-top {
+            display: flex;
+            align-items: start;
+            justify-content: space-between;
+            gap: 30px;
+            padding-bottom: 31px;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-brand p {
+            margin: 14px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 26px;
+            padding-top: 11px;
+        }
+
+        .footer-links a {
+            color: #5d6056;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .footer-links a:hover {
+            color: var(--green);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding-top: 19px;
+            border-top: 1px solid #e4ded4;
+            color: #83857b;
+            font-size: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .nav-wrap {
+                width: min(100% - 32px, 700px);
+                flex-wrap: wrap;
+                gap: 0 15px;
+                padding-top: 13px;
+                padding-bottom: 11px;
+            }
+
+            .main-nav {
+                order: 3;
+                width: 100%;
+                justify-content: flex-start;
+                gap: 25px;
+                overflow-x: auto;
+                padding-top: 12px;
+                padding-bottom: 3px;
+                scrollbar-width: none;
+            }
+
+            .main-nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .main-nav a {
+                flex: 0 0 auto;
+                font-size: 12px;
+            }
+
+            .page-width {
+                width: min(100% - 40px, 720px);
+            }
+
+            .hero {
+                min-height: unset;
+                grid-template-columns: 1fr 1fr;
+                gap: 28px;
+                padding-top: 57px;
+                padding-bottom: 48px;
+            }
+
+            .hero-visual {
+                min-height: 360px;
+            }
+
+            .hero-photo {
+                left: 20px;
+            }
+
+            .rating-card {
+                left: -10px;
+            }
+
+            .delivery-card {
+                right: -8px;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .tracking-card {
+                grid-template-columns: 1fr;
+                gap: 27px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            html {
+                scroll-padding-top: 112px;
+            }
+
+            .nav-wrap {
+                width: calc(100% - 28px);
+                min-height: 66px;
+            }
+
+            .brand {
+                gap: 8px;
+                font-size: 18px;
+            }
+
+            .brand-mark {
+                width: 34px;
+                height: 34px;
+                border-radius: 11px;
+            }
+
+            .signin-link {
+                display: none;
+            }
+
+            .cart-link {
+                min-height: 38px;
+                gap: 6px;
+                padding: 0 10px;
+                font-size: 11px;
+            }
+
+            .main-nav {
+                gap: 21px;
+            }
+
+            .page-width {
+                width: calc(100% - 32px);
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 26px;
+                padding-top: 48px;
+                padding-bottom: 35px;
+            }
+
+            h1 {
+                max-width: 440px;
+                font-size: clamp(48px, 14vw, 68px);
+                letter-spacing: -3px;
+            }
+
+            .hero-copy {
+                max-width: 420px;
+                font-size: 14px;
+            }
+
+            .hero-visual {
+                min-height: min(390px, 93vw);
+                margin: 0 6px;
+            }
+
+            .hero-photo {
+                inset: 0 9px 0 20px;
+                border-radius: 150px 150px 24px 24px;
+            }
+
+            .rating-card {
+                top: 33px;
+                left: -5px;
+            }
+
+            .delivery-card {
+                right: -4px;
+                bottom: 21px;
+            }
+
+            .floating-card {
+                gap: 8px;
+                padding: 9px 11px;
+                border-radius: 13px;
+            }
+
+            .floating-icon {
+                width: 32px;
+                height: 32px;
+            }
+
+            .floating-copy strong {
+                font-size: 11px;
+            }
+
+            .floating-copy span {
+                font-size: 9px;
+            }
+
+            .trust-strip {
+                grid-template-columns: 1fr;
+                gap: 17px;
+                padding: 20px;
+            }
+
+            .trust-item {
+                justify-content: flex-start;
+            }
+
+            .section {
+                padding-top: 78px;
+            }
+
+            .section-heading {
+                display: block;
+                margin-bottom: 23px;
+            }
+
+            .section-description {
+                margin-top: 12px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .food-photo {
+                height: 220px;
+            }
+
+            .deal-banner {
+                grid-template-columns: 1fr;
+                gap: 8px;
+                margin-top: 76px;
+                padding: 30px 24px 19px;
+            }
+
+            .deal-art {
+                min-height: 155px;
+            }
+
+            .deal-circle {
+                width: 145px;
+                height: 145px;
+                font-size: 29px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+                margin-top: 26px;
+            }
+
+            .step-card {
+                padding: 20px;
+            }
+
+            .step-number {
+                margin-bottom: 14px;
+            }
+
+            .checkout-layout {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .checkout-card,
+            .order-summary {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .field-full {
+                grid-column: auto;
+            }
+
+            .tracking-card {
+                gap: 28px;
+                padding: 23px 17px;
+            }
+
+            .progress-step {
+                gap: 8px;
+                font-size: 9px;
+            }
+
+            .progress-step:not(:last-child)::after {
+                top: 13px;
+                left: calc(50% + 14px);
+                width: calc(100% - 28px);
+            }
+
+            .progress-dot {
+                width: 28px;
+                height: 28px;
+            }
+
+            .progress-dot svg {
+                width: 13px;
+                height: 13px;
+            }
+
+            .site-footer {
+                margin-top: 78px;
+                padding-top: 34px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-wrap">
+            <a class="brand" href="#home" aria-label="Goodfood home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3.2c-2.6 3.2-6.5 5.3-6.5 10.1a6.5 6.5 0 0 0 13 0c0-4.8-3.9-6.9-6.5-10.1Z" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M9 15.1c.3 1.5 1.3 2.4 2.8 2.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                goodfood
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#menu">Our menu</a>
+                <a href="#offers">Offers</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#tracking">Track order</a>
+            </nav>
+            <div class="nav-actions">
+                <a class="signin-link" href="#checkout">Sign in</a>
+                <a class="cart-link" href="#checkout" aria-label="View cart with 2 items">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3.5 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="10" cy="20" r="1.3" fill="currentColor"/>
+                        <circle cx="18" cy="20" r="1.3" fill="currentColor"/>
+                    </svg>
+                    <span>Cart</span>
+                    <span class="cart-count">2</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero page-width" id="home">
+            <div class="hero-content">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Good food, good mood</p>
+                <h1>Made fresh.<br>Delivered <em>happy.</em></h1>
+                <p class="hero-copy">Thoughtful ingredients, local flavor, and a little extra love in every bite. Your new favorite meal is just around the corner.</p>
+                <div class="hero-cta">
+                    <a class="button" href="#menu">Explore the menu <span aria-hidden="true">→</span></a>
+                    <a class="button button-secondary" href="#how-it-works">How it works</a>
+                </div>
+                <p class="delivery-note">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="12" cy="9" r="2.3" stroke="currentColor" stroke-width="1.7"/>
+                    </svg>
+                    Delivering fresh to your neighborhood
+                </p>
+            </div>
+            <div class="hero-visual" aria-label="Freshly made burger">
+                <div class="hero-photo"></div>
+                <div class="floating-card rating-card">
+                    <span class="floating-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    <span class="floating-copy"><strong>4.9 out of 5</strong><span>Loved by local foodies</span></span>
+                </div>
+                <div class="floating-card delivery-card">
+                    <span class="floating-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/>
+                            <path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="floating-copy"><strong>25–35 min</strong><span>Quick, careful delivery</span></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-strip page-width" aria-label="Why order from Goodfood">
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M19.5 4.5c-8.8 0-13 3.2-13 9a5.5 5.5 0 0 0 5.5 5.5c5.8 0 9-4.2 9-13v-1.5h-1.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M5 21c2-5 5.2-8.1 10-10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <span><strong>Fresh ingredients</strong><span>Picked with care, every day</span></span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M3 16h12V6H3v10Zm12-7h3l3 3v4h-6V9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7.5" cy="18" r="2" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18" r="2" stroke="currentColor" stroke-width="1.7"/></svg>
+                </span>
+                <span><strong>Right to your door</strong><span>Fast and friendly delivery</span></span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z" stroke="currentColor" stroke-width="1.7"/><path d="M9 9.5h6M10 12.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <span><strong>Made around here</strong><span>Supporting neighborhood kitchens</span></span>
+            </div>
+        </section>
+
+        <section class="section page-width" id="menu">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> The good stuff</p>
+                    <h2>Find your new favorite.</h2>
+                </div>
+                <p class="section-description">Big flavors, honest ingredients, and something delicious for every kind of craving.</p>
+            </div>
+            <nav class="category-nav" aria-label="Menu categories">
+                <a href="#burgers">Burgers</a>
+                <a href="#bowls">Bowls &amp; greens</a>
+                <a href="#sides">Sides</a>
+                <a href="#drinks">Drinks</a>
+            </nav>
+
+            <div class="menu-grid">
+                <article class="menu-card" id="burgers">
+                    <div class="food-photo" role="img" aria-label="Classic cheeseburger" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80')">
+                        <span class="food-tag">Bestseller</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="food-title-row"><h3>The Good Burger</h3><span class="price">$12</span></div>
+                        <p class="food-description">Smash patty, aged cheddar, crisp lettuce, house pickles, and our secret sauce.</p>
+                        <div class="food-meta"><span class="food-rating"><span>★</span> 4.9 · 20 min</span><a class="add-button" href="#checkout" aria-label="View checkout for The Good Burger"><span>→</span> View checkout</a></div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <div class="food-photo" role="img" aria-label="Golden crispy chicken sandwich" style="background-image: url('https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80')">
+                        <span class="food-tag">A little kick</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="food-title-row"><h3>Hot Honey Chicken</h3><span class="price">$13</span></div>
+                        <p class="food-description">Crispy chicken, sweet heat honey, crunchy slaw, and cool herby ranch.</p>
+                        <div class="food-meta"><span class="food-rating"><span>★</span> 4.8 · 25 min</span><a class="add-button" href="#checkout" aria-label="View checkout for Hot Honey Chicken"><span>→</span> View checkout</a></div>
+                    </div>
+                </article>
+                <article class="menu-card" id="bowls">
+                    <div class="food-photo" role="img" aria-label="Colorful fresh grain bowl" style="background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80')">
+                        <span class="food-tag">Plant-powered</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="food-title-row"><h3>Green Goddess Bowl</h3><span class="price">$11</span></div>
+                        <p class="food-description">Quinoa, avocado, crunchy greens, chickpeas, and bright green goddess dressing.</p>
+                        <div class="food-meta"><span class="food-rating"><span>★</span> 4.9 · 15 min</span><a class="add-button" href="#checkout" aria-label="View checkout for Green Goddess Bowl"><span>→</span> View checkout</a></div>
+                    </div>
+                </article>
+                <article class="menu-card">
+                    <div class="food-photo" role="img" aria-label="Freshly baked pepperoni pizza" style="background-image: url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80')">
+                        <span class="food-tag">Wood-fired</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="food-title-row"><h3>Garden Party Pizza</h3><span class="price">$15</span></div>
+                        <p class="food-description">Slow tomato, mozzarella, roasted mushrooms, basil, and a crispy sourdough crust.</p>
+                        <div class="food-meta"><span class="food-rating"><span>★</span> 4.7 · 30 min</span><a class="add-button" href="#checkout" aria-label="View checkout for Garden Party Pizza"><span>→</span> View checkout</a></div>
+                    </div>
+                </article>
+                <article class="menu-card" id="sides">
+                    <div class="food-photo" role="img" aria-label="Crispy golden french fries" style="background-image: url('https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80')">
+                        <span class="food-tag">Perfect side</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="food-title-row"><h3>Rosemary Sea-Salt Fries</h3><span class="price">$5</span></div>
+                        <p class="food-description">Golden, hand-cut potatoes tossed with rosemary and flaky sea salt.</p>
+                        <div class="food-meta"><span class="food-rating"><span>★</span> 4.8 · 10 min</span><a class="add-button" href="#checkout" aria-label="View checkout for Rosemary Sea-Salt Fries"><span>→</span> View checkout</a></div>
+                    </div>
+                </article>
+                <article class="menu-card" id="drinks">
+                    <div class="food-photo" role="img" aria-label="Fresh fruit drink" style="background-image: url('https://images.unsplash.com/photo-1513558161293-cdab7659cf98?auto=format&fit=crop&w=800&q=80')">
+                        <span class="food-tag">Made in-house</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="food-title-row"><h3>Seasonal Squeeze</h3><span class="price">$4</span></div>
+                        <p class="food-description">Fresh citrus, a splash of sparkling water, and whatever's in season.</p>
+                        <div class="food-meta"><span class="food-rating"><span>★</span> 4.9 · 5 min</span><a class="add-button" href="#checkout" aria-label="View checkout for Seasonal Squeeze"><span>→</span> View checkout</a></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="deal-banner page-width" id="offers">
+            <div>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> A little something extra</p>
+                <h2>Good things are better shared.</h2>
+                <p>Make it a meal for two. Order any two mains and get a side of rosemary fries on us.</p>
+                <a class="button" href="#menu">Find your favorites <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="deal-art" aria-hidden="true"><div class="deal-circle">Made<br>to share<span>Goodfood offer</span></div></div>
+        </section>
+
+        <section class="section page-width" id="how-it-works">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> Easy as one, two, yum</p>
+                    <h2>From us to your table.</h2>
+                </div>
+                <p class="section-description">A lovely meal is only a few clicks away. Here's how your next favorite gets to you.</p>
+            </div>
+            <div class="steps-grid">
+                <article class="step-card">
+                    <span class="step-number">01</span>
+                    <h3>Pick what sounds good</h3>
+                    <p>Explore the menu, find your favorites, and put together an order that's just right for you.</p>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">02</span>
+                    <h3>Tell us where to go</h3>
+                    <p>Add your delivery details and choose how you'd like to pay. We'll take it from here.</p>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">03</span>
+                    <h3>Get ready for happy</h3>
+                    <p>Follow your order as it's prepared and delivered, then enjoy something delicious.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section page-width" id="checkout">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> Almost at the good part</p>
+                    <h2>Your order, your way.</h2>
+                </div>
+                <p class="section-description">Review your order and add delivery details. Everything you need for a smooth checkout.</p>
+            </div>
+            <div class="checkout-layout">
+                <form class="checkout-card" action="#tracking" method="get">
+                    <h3>Delivery details</h3>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="full-name">Full name</label>
+                            <input id="full-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="phone">Phone number</label>
+                            <input id="phone" name="phone" type="tel" placeholder="(555) 000-0000" autocomplete="tel" required>
+                        </div>
+                        <div class="field field-full">
+                            <label for="address">Delivery address</label>
+                            <input id="address" name="address" type="text" placeholder="Street address and apartment" autocomplete="street-address" required>
+                        </div>
+                        <div class="field">
+                            <label for="city">City</label>
+                            <input id="city" name="city" type="text" placeholder="Your city" autocomplete="address-level2" required>
+                        </div>
+                        <div class="field">
+                            <label for="delivery-time">Delivery time</label>
+                            <select id="delivery-time" name="delivery-time">
+                                <option>As soon as possible</option>
+                                <option>In about an hour</option>
+                                <option>Schedule for later</option>
+                            </select>
+                        </div>
+                        <div class="field field-full">
+                            <label>Payment method</label>
+                            <div class="payment-options">
+                                <label class="payment-option"><input type="radio" name="payment" value="card" checked> Card on delivery</label>
+                                <label class="payment-option"><input type="radio" name="payment" value="cash"> Cash on delivery</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="button checkout-submit" type="submit">Place demo order <span aria-hidden="true">→</span></button>
+                    <p class="demo-note">This HTML/CSS demo does not process payments or send orders.</p>
+                </form>
+
+                <aside class="order-summary" aria-label="Order summary">
+                    <h3>Your order <span style="color: var(--muted); font-size: 12px; font-weight: 600;">(2 items)</span></h3>
+                    <div class="summary-food">
+                        <span class="summary-thumb" aria-hidden="true"></span>
+                        <p>The Good Burger<span>Qty 1 · House pickles, cheddar</span></p>
+                        <strong>$12</strong>
+                    </div>
+                    <div class="summary-food">
+                        <span class="summary-thumb" style="background-image: url('https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=160&q=75')" aria-hidden="true"></span>
+                        <p>Rosemary Sea-Salt Fries<span>Qty 1 · Regular</span></p>
+                        <strong>$5</strong>
+                    </div>
+                    <div class="summary-row"><span>Subtotal</span><strong>$17.00</strong></div>
+                    <div class="summary-row"><span>Delivery</span><strong>$2.50</strong></div>
+                    <div class="summary-row"><span>Taxes</span><strong>$1.56</strong></div>
+                    <div class="summary-row summary-total"><span>Total</span><strong>$21.06</strong></div>
+                    <p class="demo-note">Example order summary for this front-end demo.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section page-width" id="tracking">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> The best part is getting closer</p>
+                    <h2>Follow the delicious.</h2>
+                </div>
+                <p class="section-description">Once your order is placed, follow each step until it's at your door.</p>
+            </div>
+            <div class="tracking-card">
+                <div>
+                    <span class="tracking-status">Example order status</span>
+                    <h3>On its way to you.</h3>
+                    <p>Order #GF-2048 · Estimated arrival: 12:35–12:45<br>Thanks for choosing local. Your meal is almost there.</p>
+                </div>
+                <div class="progress-track" aria-label="Example order progress: received, preparing, picked up, delivered">
+                    <div class="progress-step is-complete">
+                        <span class="progress-dot"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        Received
+                    </div>
+                    <div class="progress-step is-complete">
+                        <span class="progress-dot"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        Preparing
+                    </div>
+                    <div class="progress-step is-complete">
+                        <span class="progress-dot"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        Picked up
+                    </div>
+                    <div class="progress-step">
+                        <span class="progress-dot"></span>
+                        Delivered
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="brand" href="#home">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c-2.6 3.2-6.5 5.3-6.5 10.1a6.5 6.5 0 0 0 13 0c0-4.8-3.9-6.9-6.5-10.1Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 15.1c.3 1.5 1.3 2.4 2.8 2.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        goodfood
+                    </a>
+                    <p>Good food, made with care and brought a little closer to home. Made fresh, served happy.</p>
+                </div>
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <a href="#menu">Menu</a>
+                    <a href="#offers">Offers</a>
+                    <a href="#how-it-works">How it works</a>
+                    <a href="#checkout">Checkout</a>
+                    <a href="#tracking">Track order</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Goodfood. Made with care.</span>
+                <span>Fresh food, good people, right around the corner.</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
