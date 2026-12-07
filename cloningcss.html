@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Login</title>
+    <link rel="icon" href="C:\Users\mscha\OneDrive\Desktop\Full stack\bootstrap\assests\icon.png">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 24px 6%;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #1ed760;
+            color: #000;
+            font-size: 25px;
+        }
+
+        main {
+            width: 100%;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px 40px;
+        }
+
+        .login-area {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-card {
+            padding: 40px;
+            border-radius: 12px;
+            background: #121212;
+        }
+
+        h1 {
+            margin: 0 0 28px;
+            text-align: center;
+            font-size: 30px;
+        }
+
+        .social-options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .social-button {
+            display: block;
+            padding: 12px;
+            border: 1px solid #727272;
+            border-radius: 30px;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .social-button:hover {
+            border-color: #fff;
+        }
+
+        hr {
+            margin: 28px 0;
+            border: 0;
+            border-top: 1px solid #333;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #727272;
+            border-radius: 5px;
+            background: #121212;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: 2px solid #fff;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 4px 0 24px;
+        }
+
+        .remember label {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 30px;
+            background: #1ed760;
+            color: #000;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background: #3be477;
+        }
+
+        .forgot,
+        .signup {
+            display: block;
+            color: #fff;
+            text-align: center;
+        }
+
+        .forgot {
+            margin-top: 24px;
+        }
+
+        .signup {
+            margin-top: 24px;
+            color: #b3b3b3;
+            text-decoration: none;
+        }
+
+        .signup span {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        footer {
+            padding: 18px;
+            background: #121212;
+            color: #b3b3b3;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 20px;
+            }
+
+            .login-card {
+                padding: 28px 22px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="#" class="logo">
+            <span class="logo-icon">♪</span>
+            Spotify
+        </a>
+    </header>
+
+    <main>
+        <div class="login-area">
+            <section class="login-card">
+                <h1>Log in to Spotify</h1>
+
+                <div class="social-options">
+                    <a href="#" class="social-button">Continue with Google</a>
+                    <a href="#" class="social-button">Continue with Facebook</a>
+                    <a href="#" class="social-button">Continue with Apple</a>
+                    <a href="#" class="social-button">Continue with phone number</a>
+                </div>
+
+                <hr>
+
+                <form method="post">
+                    <div class="field">
+                        <label for="email">Email or username</label>
+                        <input type="text" id="email" name="email" placeholder="Email or username"
+                            autocomplete="username" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Password"
+                            autocomplete="current-password" required>
+                    </div>
+
+                    <div class="remember">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="login-button">Log In</button>
+                </form>
+
+                <a href="#" class="forgot">Forgot your password?</a>
+            </section>
+
+            <a href="#" class="signup">Don't have an account? <span>Sign up for Spotify</span></a>
+        </div>
+    </main>
+
+    <footer>Copyright &copy; 2026 Spotify. All rights reserved.</footer>
+</body>
+
+</html>

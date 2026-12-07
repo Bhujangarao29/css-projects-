@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Job Registration Form</title>
+    <link rel="icon" href="C:\Users\mscha\OneDrive\Desktop\Full stack\bootstrap\assests\icon.png">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            color: #212529;
+        }
+
+        .container {
+            width: 50%;
+            max-width: 900px;
+            margin: 2rem auto;
+            overflow: hidden;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        h2 {
+            margin: 0;
+            padding: 20px;
+            background: #0d6efd;
+            color: white;
+            text-align: center;
+        }
+
+        form {
+            padding: 24px;
+        }
+
+        input,
+        select,
+        textarea {
+            display: block;
+            width: 50%;
+            margin: 6px 0;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input[type="radio"] {
+            display: inline;
+            width: auto;
+            accent-color: #0d6efd;
+        }
+
+        .btn {
+            display: inline-block;
+            width: auto;
+            padding: 10px 20px;
+            border: 0;
+            border-radius: 30px;
+            background: #0d6efd;
+            color: white;
+            cursor: pointer;
+        }
+
+        input[type="reset"] {
+            background: #6c757d;
+        }
+
+        .btn + .btn {
+            margin-left: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Job Registration Form</h2>
+
+        <form>
+
+
+            <tr>
+                <td>Full Name</td>
+                <td><input type="text" name="fullname" required></td>
+            </tr><br><br>
+
+            <tr>
+                <td>Email</td>
+                <td><input type="email" name="email" required></td>
+            </tr><br><br>
+
+            <tr>
+                <td>Phone Number</td>
+                <td><input type="tel" name="phone" required></td>
+            </tr><br><br>
+
+            <tr>
+                <td>Date of Birth</td>
+                <td><input type="date" name="dob"></td>
+            </tr><br><br>
+
+            <tr>
+                <td>Gender</td>
+                <td>
+                    <input type="radio" name="gender" value="Male"> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                    <input type="radio" name="gender" value="Other"> Other
+                </td>
+            </tr><br><br>
+
+            <tr>
+                <td>Qualification</td>
+                <td>
+                    <select name="qualification">
+                        <option>Select</option>
+                        <option>B.E/B.Tech</option>
+                        <option>B.Sc</option>
+                        <option>B.Com</option>
+                        <option>MCA</option>
+                        <option>MBA</option>
+                    </select>
+                </td>
+            </tr><br><br>
+
+            <tr>
+                <td>Job Position</td>
+                <td>
+                    <select name="position">
+                        <option>Select Position</option>
+                        <option>Software Developer</option>
+                        <option>Web Designer</option>
+                        <option>Data Analyst</option>
+                        <option>HR Executive</option>
+                    </select>
+                </td>
+            </tr><br><br>
+
+            <tr>
+                <td>Experience</td>
+                <td><input type="number" min="0" max="30" placeholder="Years"></td>
+            </tr><br><br>
+
+            <tr>
+                <td>Upload Resume</td>
+                <td><input type="file" name="resume"></td>
+            </tr><br><br>
+
+            <tr>
+                <td>Address</td>
+                <td>
+                    <textarea rows="4"></textarea>
+                </td>
+            </tr> <br><br>
+
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <input type="submit" value="Register" class="btn">
+                    <input type="reset" value="Clear" class="btn">
+                </td>
+            </tr>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

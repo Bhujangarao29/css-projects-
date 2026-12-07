@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGS Garments</title>
+     <link rel="icon" href="C:\Users\mscha\OneDrive\Desktop\Full stack\bootstrap\assests\icon.png">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f6f8;
+            color: #212529;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: #212529;
+            color: white;
+        }
+
+        .nav-content {
+            max-width: 1140px;
+            min-height: 68px;
+            margin: auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            gap: 20px;
+            color: #d3d5d7;
+        }
+
+        .nav-links a:hover,
+        .footer a:hover {
+            color: white;
+        }
+
+        .search {
+            display: flex;
+            gap: 8px;
+        }
+
+        .search input {
+            width: 150px;
+            padding: 9px 10px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+        }
+
+        .search button,
+        .cart-button {
+            padding: 9px 14px;
+            border: 1px solid #adb5bd;
+            border-radius: 5px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+        }
+
+        .cart-button {
+            background: #6c757d;
+            white-space: nowrap;
+        }
+
+        .page-content {
+            width: 92%;
+            max-width: 1140px;
+            margin: auto;
+        }
+
+        .welcome {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #badbcc;
+            border-radius: 6px;
+            background: #d1e7dd;
+            color: #0f5132;
+            text-align: center;
+        }
+
+        .hero {
+            position: relative;
+            max-width: 900px;
+            height: 350px;
+            margin: 20px auto 45px;
+            overflow: hidden;
+            border-radius: 6px;
+            background: #333;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .hero-caption {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            padding: 45px 20px 22px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+            color: white;
+            text-align: center;
+        }
+
+        .hero-caption h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .hero-caption p {
+            margin: 0;
+        }
+
+        .section {
+            margin: 0 0 46px;
+        }
+
+        .section-heading {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .text-link {
+            color: #0d6efd;
+        }
+
+        .category-grid,
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .category-card,
+        .product-card {
+            overflow: hidden;
+            border-radius: 7px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .category-card {
+            padding: 14px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 140px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .category-card h3 {
+            margin: 12px 0 2px;
+            font-size: 17px;
+        }
+
+        .deal-label {
+            margin: 0 0 4px;
+            color: #dc3545;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .product-card {
+            position: relative;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            padding: 16px;
+            object-fit: contain;
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 6px 9px;
+            border-radius: 4px;
+            background: #dc3545;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge-new {
+            background: #198754;
+        }
+
+        .badge-top {
+            background: #0d6efd;
+        }
+
+        .product-details {
+            padding: 0 16px 16px;
+        }
+
+        .product-details h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .special-price {
+            margin: 0 0 8px;
+            color: #198754;
+            font-size: 13px;
+        }
+
+        .price {
+            margin-bottom: 14px;
+        }
+
+        .price strong {
+            font-size: 19px;
+        }
+
+        .price del {
+            margin-left: 7px;
+            color: #6c757d;
+            font-size: 13px;
+        }
+
+        .add-button,
+        .promo-button {
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+            background: #0d6efd;
+            color: white;
+            text-align: center;
+        }
+
+        .promo {
+            margin-bottom: 48px;
+            padding: 38px 20px;
+            border-radius: 8px;
+            background: #0d6efd;
+            color: white;
+            text-align: center;
+        }
+
+        .promo h2 {
+            margin: 0 0 10px;
+            font-size: 25px;
+        }
+
+        .promo p {
+            margin: 0 0 18px;
+        }
+
+        .promo-button {
+            width: fit-content;
+            margin: auto;
+            padding: 10px 22px;
+            background: white;
+            color: #212529;
+        }
+
+        .footer {
+            background: #212529;
+            color: white;
+        }
+
+        .footer-content {
+            width: 92%;
+            max-width: 1140px;
+            margin: auto;
+            padding: 42px 0;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 30px;
+        }
+
+        .footer h2,
+        .footer h3 {
+            margin: 0 0 14px;
+            font-size: 17px;
+        }
+
+        .footer p,
+        .footer a {
+            color: #adb5bd;
+            font-size: 14px;
+        }
+
+        .footer a {
+            display: block;
+            margin-bottom: 9px;
+        }
+
+        .copyright {
+            padding: 16px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .nav-content {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search {
+                margin-left: auto;
+            }
+
+            .category-grid,
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .nav-content {
+                gap: 12px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .nav-links {
+                gap: 14px;
+                font-size: 14px;
+            }
+
+            .search {
+                order: 4;
+                width: 100%;
+            }
+
+            .search input {
+                flex: 1;
+            }
+
+            .hero {
+                height: 260px;
+            }
+
+            .hero-caption h1 {
+                font-size: 22px;
+            }
+
+            .category-grid,
+            .product-grid {
+                gap: 12px;
+            }
+
+            .category-card img {
+                height: 110px;
+            }
+
+            .product-image {
+                height: 170px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-content">
+            <a href="#" class="brand">MGS Garments</a>
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#products">Products</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <form class="search">
+                <input type="search" placeholder="Search" aria-label="Search products">
+                <button type="submit">Search</button>
+            </form>
+            <a href="#" class="cart-button">Cart <span></span></a>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="welcome">
+            <strong>Welcome to MGS Garments!</strong> Check out our latest products and offers.
+        </div>
+
+        <section class="hero">
+            <img src="../bootstrap/assests/poster1.jpg" alt="Featured products">
+            <div class="hero-caption">
+                <h1>Discover Something New</h1>
+                <p>Find your next favourite style in our latest collection.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Shop by Category</h2>
+                <a href="#" class="text-link">View All</a>
+            </div>
+
+            <div class="category-grid">
+                <a href="#" class="category-card">
+                    <img src="../bootstrap/assests/shirt.jpg" alt="Fashion">
+                    <h3>Fashion</h3>
+                </a>
+                <a href="#" class="category-card">
+                    <img src="../bootstrap/assests/earth.jpg" alt="Travel">
+                    <h3>Travel</h3>
+                </a>
+                <a href="#" class="category-card">
+                    <img src="../bootstrap/assests/tshirt.png" alt="Men's clothing">
+                    <h3>Men</h3>
+                </a>
+                <a href="#" class="category-card">
+                    <img src="../bootstrap/assests/indian-man-simple-white-tee-studio-portrait.jpg" alt="New arrivals">
+                    <h3>New Arrivals</h3>
+                </a>
+            </div>
+        </section>
+
+        <section class="section" id="products">
+            <div class="section-heading">
+                <div>
+                    <p class="deal-label">TODAY'S DEALS</p>
+                    <h2>Top Picks for You</h2>
+                </div>
+                <a href="#" class="text-link">See More</a>
+            </div>
+
+            <div class="product-grid">
+                <article class="product-card">
+                    <span class="badge">30% OFF</span>
+                    <img class="product-image" src="../bootstrap/assests/shirt.jpg" alt="Classic cotton shirt">
+                    <div class="product-details">
+                        <h3>Classic Cotton Shirt</h3>
+                        <p class="special-price">Special Price</p>
+                        <div class="price"><strong>Rs. 699</strong><del>Rs. 999</del></div>
+                        <a href="#" class="add-button">Add to Cart</a>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge badge-new">New</span>
+                    <img class="product-image" src="../bootstrap/assests/tshirt.png" alt="Premium casual t-shirt">
+                    <div class="product-details">
+                        <h3>Premium Casual T-Shirt</h3>
+                        <p class="special-price">Assured Quality</p>
+                        <div class="price"><strong>Rs. 499</strong><del>Rs. 749</del></div>
+                        <a href="#" class="add-button">Add to Cart</a>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge">25% OFF</span>
+                    <img class="product-image"
+                        src="../bootstrap/assests/clker-free-vector-images-t-shirt-311732_1920.png"
+                        alt="Modern graphic t-shirt">
+                    <div class="product-details">
+                        <h3>Modern Graphic T-Shirt</h3>
+                        <p class="special-price">Limited Stock</p>
+                        <div class="price"><strong>Rs. 599</strong><del>Rs. 799</del></div>
+                        <a href="#" class="add-button">Add to Cart</a>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge badge-top">Bestseller</span>
+                    <img class="product-image" src="../bootstrap/assests/chan.jpg" alt="Customer favourite">
+                    <div class="product-details">
+                        <h3>Customer Favourite</h3>
+                        <p class="special-price">Top Rated</p>
+                        <div class="price"><strong>Rs. 799</strong><del>Rs. 999</del></div>
+                        <a href="#" class="add-button">Add to Cart</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="promo">
+            <h2>Extra Savings on Your First Order</h2>
+            <p>Get 10% off with coupon code <strong>SHOP10</strong></p>
+            <a href="#products" class="promo-button">Start Shopping</a>
+        </section>
+    </main>
+
+    <footer class="footer" id="about">
+        <div class="footer-content">
+            <div>
+                <h2>MGS Garments</h2>
+                <p>Your trusted destination for simple, affordable and quality shopping.</p>
+            </div>
+            <div>
+                <h3>Shop</h3>
+                <a href="#products">Men</a>
+                <a href="#products">Fashion</a>
+                <a href="#products">New Arrivals</a>
+            </div>
+            <div>
+                <h3>Help</h3>
+                <a href="#">Customer Care</a>
+                <a href="#">Track Order</a>
+                <a href="#">Returns</a>
+            </div>
+            <div id="contact">
+                <h3>Contact</h3>
+                <p>Email: support@mgs.com</p>
+                <p>Phone: +91 8015146399</p>
+            </div>
+        </div>
+        <div class="copyright">Copyright &copy; 2026 MGS Garments. All rights reserved.</div>
+    </footer>
+</body>
+
+</html>

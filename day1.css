@@ -1,0 +1,13 @@
+body {
+    color: yellow;
+    background-color: black;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.mystyle {
+    padding: 10px;
+    background-color: red;
+    text-align: center;
+    margin: 100px;
+}
